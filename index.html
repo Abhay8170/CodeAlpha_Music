@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="player">
+            <div class="player-header">
+                <h1 class="player-title">🎵 Music Player</h1>
+            </div>
+
+            <div class="player-content">
+                <div class="album-art" id="albumArt">🎵</div>
+
+                <div class="song-info">
+                    <h2 class="song-title" id="songTitle">No Song Loaded</h2>
+                    <p class="song-artist" id="songArtist">Add songs to get started</p>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-bar-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" id="prevBtn" title="Previous (←)">⏮</button>
+                    <button class="control-btn play-pause" id="playBtn" title="Play/Pause (Space)">▶</button>
+                    <button class="control-btn" id="nextBtn" title="Next (→)">⏭</button>
+                </div>
+
+                <div class="volume-section">
+                    <span class="volume-icon" id="volumeIcon">🔊</span>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    <span class="volume-percentage" id="volumePercent">70%</span>
+                </div>
+
+                <div class="mode-controls">
+                    <button class="mode-btn" id="shuffleBtn" title="Shuffle (S)">🔀 Shuffle</button>
+                    <button class="mode-btn" id="repeatBtn" title="Repeat (R)">🔁 Off</button>
+                    <button class="mode-btn" id="autoplayBtn" title="Autoplay (A)">▶️ Autoplay</button>
+                </div>
+
+                <div class="add-song-section">
+                    <h3 class="add-song-title">🎤 Rahat Fateh Ali Khan (Quick Play)</h3>
+                    <div id="notification" class="notification"></div>
+                    <div id="preloadedContainer" class="preloaded-songs"></div>
+                </div>
+
+                <div class="add-song-section">
+                    <h3 class="add-song-title">➕ Paste Song URL</h3>
+                    <div class="add-song-form">
+                        <input type="text" id="songUrlInput" placeholder="Paste Spotify/YouTube/MP3 link" class="song-input song-input-full">
+                        <button id="addSongBtn" class="add-song-btn">✅ Add from URL</button>
+                    </div>
+                    <p class="add-song-help">
+                        🔗 Supported: Spotify tracks | YouTube Music links | Direct MP3 URLs | YouTube video links
+                    </p>
+                </div>
+            </div>
+
+            <div class="playlist-section">
+                <h3 class="playlist-header">📋 Playlist</h3>
+                <div id="playlistContainer">
+                    <p style="text-align: center; color: var(--color-text-secondary); font-size: 12px; margin: 20px 0;">No songs yet. Add one above!</p>
+                </div>
+            </div>
+
+            <div class="keyboard-info">
+                ⌨️ Shortcuts: <code>Space</code> Play/Pause | <code>←→</code> Prev/Next | <code>↑↓</code> Volume | <code>S</code> Shuffle | <code>R</code> Repeat | <code>A</code> Autoplay
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
